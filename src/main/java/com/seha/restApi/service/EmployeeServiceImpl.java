@@ -21,7 +21,7 @@ public class EmployeeServiceImpl implements EmployeeService{
 
     @Override
     public List<Employee> findAll() {
-        //delegate th call to the DAO
+        //delegate the call to the DAO
         return employeeDAO.findAll();
     }
 
