@@ -31,5 +31,30 @@ public class EmployeeDAOJpaImpl implements EmployeeDAO{
         return query1.getResultList();
     }
 
+    @Override
+    public Employee findById(int id) {
+        //find employee
+        Employee employee1 = entityManager.find(Employee.class, id);
 
+        //return employee
+        return employee1;
+    }
+
+    @Override
+    public Employee save(Employee employee) {
+        //insert or update, it depends on the id (if id == 0 then insert [id equals 0 when Employee obj is constructed])
+        Employee employee1 = entityManager.merge(employee);
+
+        //return the Employee obj with the updated id from the db
+        return employee1;
+    }
+
+    @Override
+    public void deleteById(int id) {
+        //find the employee obj to delete using id
+        Employee employee1 = entityManager.find(Employee.class, id);
+
+        //delete the employee from table
+        entityManager.remove(employee1);
+    }
 }
